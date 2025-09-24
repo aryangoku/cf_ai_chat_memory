@@ -1,0 +1,24 @@
+name = "cf_ai_chat_memory"
+main = "src/index.ts"
+compatibility_date = "2024-09-01"
+
+# Set your Cloudflare account_id if Wrangler prompts or you want to fix it here:
+# account_id = "<YOUR_ACCOUNT_ID>"
+
+# Bind Workers AI
+[ai]
+binding = "AI"
+
+# Durable Object for per-session memory
+[[durable_objects.bindings]]
+name = "MEMORY"
+class_name = "Memory"
+
+# Variables for easy configuration
+[vars]
+MODEL = "@cf/meta/llama-3.1-8b-instruct"
+SYSTEM_PROMPT = "You are a concise, helpful assistant running on Cloudflare Workers. Be accurate, cite sources when asked, and keep responses tight by default."
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Memory"]
